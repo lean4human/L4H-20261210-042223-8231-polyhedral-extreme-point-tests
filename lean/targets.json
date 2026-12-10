@@ -24,6 +24,30 @@
           "value": "本题考察从单位球极点中选出的一组基，能否在多面体范数下充当局部正交保持性的检验点集。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero scalar and zero operator are included. Dimension zero has an empty tuple and the identity gives the zero scalar representation. In positive-dimensional complex spaces real convex extremality and circle symmetry preclude a finite extreme set, consistent with the standard polyhedral requirement.",
+        "correspondence": {
+          "conclusion": "For that operator there must be one scalar in the given field and one linear self-isometry whose scalar multiple equals the entire operator. The scalar may be zero.",
+          "correspondence": "The entire README source statement and assumptions match the decoded English publication and the Chinese publication gives the same objects and relations. Each clause is anchored to exact text of the frozen README and Target.lean. The Target body agrees with the fixed upstream fieldClaim and the two outer conjunctions agree.",
+          "definitions": "Paper p. 2 gives the fields ℝ or ℂ, extreme points, bounded endomorphisms and the norm definition of Birkhoff–James orthogonality. Real convexity and finite extreme-point set express the standard finite-dimensional meaning of polyhedrality.",
+          "hypotheses": "The frozen claim has complete finite-dimensional normed spaces, a finite extreme set of their closed unit ball, n field-linearly independent unit extreme points and a bounded field-linear endomorphism preserving BJ at every chosen point for every direction.",
+          "reviewer": "site-review-69l0cWZbLRrUD2CfpuF7Dwin5v8id3X31Al5MH2GT6c",
+          "scope": "This is the specific n-independent-extreme-point question on p. 16, extending the earlier all-extreme-point theorem. Its denial is witnessed in the real branch by the fixed TrureTuring result. The broader proper-subset question on the previous paragraph and the cited Kalai conjecture on p. 9 have distinct coordinates.",
+          "source_statement": "The final unnumbered Open Question of §2, p. 16 of arXiv:2511.20345v1 asks whether preservation at any n linearly independent extreme points of an n-dimensional polyhedral Banach space forces the operator to be a scalar multiple of an isometry."
+        },
+        "dependencies": "The source definitions are on p. 2 and the posed question is on p. 16. The all-extreme-point background is Theorem 2.27 on p. 14 and Remark 2.28(ii) on p. 15. The frozen Target imports Mathlib. The cited Solution imports the fixed TrureTuring module and the frozen Target.",
+        "domains": "Both ℝ and ℂ are included, with finite-dimensional complete normed spaces over the specified field. Convex extremality uses real scalars and independence uses the respective base field.",
+        "evidence": {
+          "audit_sha256": "20859e22abec9a947a4e1596aecc8772f48b9a42a42102e0dc4e22df3e8813c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00851d840af913adf01267a3bb12f8d16fada20e220ced1a24f308e9ef1d81bb"
+        },
+        "nonvacuity": "There are positive-dimensional real spaces satisfying the polyhedral and independent-tuple hypotheses. The fixed upstream result applies the universal claim to its real plane, explicitly verifies its selected points and supplies all local preservation obligations.",
+        "preparer": "site-publication-f12191a4cd6812172e55a0ae50db904524097ea4",
+        "reviewer": "site-review-69l0cWZbLRrUD2CfpuF7Dwin5v8id3X31Al5MH2GT6c",
+        "source_sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7",
+        "target_digest": "a0d616ccb6ec2f1439afe5bc8f722c030ab124e68e925a71e55484760756f252"
+      },
       "source": {
         "authors": [
           "Jayanta Manna",
@@ -37,7 +61,7 @@
         "revision": "f12191a4cd6812172e55a0ae50db904524097ea4",
         "sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0d616ccb6ec2f1439afe5bc8f722c030ab124e68e925a71e55484760756f252"
     }
   }

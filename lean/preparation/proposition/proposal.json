@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{K}$ be either $\\mathbb{R}$ or $\\mathbb{C}$",
+      "id": "fields",
+      "lean_fragment": "polyhedralExtremePointFieldClaim ℝ ∧ polyhedralExtremePointFieldClaim ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $X$ be an $n$-dimensional Banach space over $\\mathbb{K}$.",
+      "id": "dimension_and_space",
+      "lean_fragment": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n    [CompleteSpace E] [FiniteDimensional 𝕜 E],\n    letI : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E\n    ∀ (n : ℕ), Module.finrank 𝕜 E = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $X$ is polyhedral, so the closed unit ball $B_X$ has finitely many extreme points. Extreme points are taken with respect to real convex combinations",
+      "id": "polyhedral_ball",
+      "lean_fragment": "letI : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E\n    ∀ (n : ℕ), Module.finrank 𝕜 E = n →\n      ((Metric.closedBall (0 : E) 1).extremePoints ℝ).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any $n$ linearly independent extreme points $v_1,\\ldots,v_n$ of $B_X$ with $\\|v_i\\|=1$.",
+      "id": "tuple",
+      "lean_fragment": "∀ (v : Fin n → E), LinearIndependent 𝕜 v →\n        (∀ i, v i ∈ (Metric.closedBall (0 : E) 1).extremePoints ℝ ∧ ‖v i‖ = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in X$, write $x\\perp_B y$ when $\\|x\\|\\leq\\|x+t y\\|$ for every $t\\in\\mathbb{K}$.",
+      "id": "bj_definition",
+      "lean_fragment": "∀ t : 𝕜, ‖v i‖ ≤ ‖v i + t • y‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose a bounded $\\mathbb{K}$-linear operator $T:X\\to X$ preserves Birkhoff–James orthogonality at each chosen point, meaning that for every $i\\in\\{1,\\ldots,n\\}$ and every $y\\in X$,\n\n$$\nv_i\\perp_B y\\quad\\Longrightarrow\\quad Tv_i\\perp_B Ty.\n$$",
+      "id": "local_preservation",
+      "lean_fragment": "∀ T : E →L[𝕜] E,\n          (∀ i y, (∀ t : 𝕜, ‖v i‖ ≤ ‖v i + t • y‖) →\n            ∀ t : 𝕜, ‖T (v i)‖ ≤ ‖T (v i) + t • T y‖)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a scalar $c\\in\\mathbb{K}$ and a $\\mathbb{K}$-linear isometry $U:X\\to X$ such that $T=cU$? The scalar $c$ may be zero.",
+      "id": "scalar_isometry",
+      "lean_fragment": "∃ (c : 𝕜) (U : E →ₗᵢ[𝕜] E), T = c • U.toContinuousLinearMap",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f12191a4cd6812172e55a0ae50db904524097ea4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the original forward implication for arbitrary finite-dimensional polyhedral Banach spaces over the two standing fields and arbitrary independent tuples of the specified size. The fixed upstream result supplies a real two-dimensional counterexample to this proposition.",
+      "credit": "Jayanta Manna, Kalidas Mandal, Kallol Paul and Debmalya Sain pose the question in arXiv:2511.20345v1, p. 16, dated 25 November 2025. TrureTuring PolyhedralBJRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 supplies the cited formal disproof.",
+      "motivation": "The paper obtains an all-extreme-point criterion (Theorem 2.27). Its final question asks whether a basis consisting of extreme points suffices to certify a scalar multiple of an isometry from local Birkhoff–James preservation.",
+      "statement": "Choose any $n$ linearly independent extreme points $v_1,\\ldots,v_n$ of $B_X$ with $\\|v_i\\|=1$. Suppose a bounded $\\mathbb{K}$-linear operator $T:X\\to X$ preserves Birkhoff–James orthogonality at each chosen point, meaning that for every $i\\in\\{1,\\ldots,n\\}$ and every $y\\in X$,\n\n$$\nv_i\\perp_B y\\quad\\Longrightarrow\\quad Tv_i\\perp_B Ty.\n$$\n\nMust there exist a scalar $c\\in\\mathbb{K}$ and a $\\mathbb{K}$-linear isometry $U:X\\to X$ such that $T=cU$? The scalar $c$ may be zero.",
+      "title": "Independent extreme-point tests for Birkhoff–James orthogonality in polyhedral Banach spaces"
+    },
+    "zh": {
+      "contribution": "冻结命题同时编码实数域和复数域的全称蕴含，保留有限维多面体 Banach 空间、任意线性无关极点族及全部方向的检验。固定 TrureTuring 声明使用二维实多面体空间否证该蕴含的合取。",
+      "credit": "问题由 Jayanta Manna、Kalidas Mandal、Kallol Paul 和 Debmalya Sain 在 2025 年 11 月 25 日发布的 arXiv:2511.20345v1 第 16 页提出。固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 PolyhedralBJRefutation.result 给出引用的形式化否证。",
+      "motivation": "原文定理 2.27 给出在全部极点处保持 Birkhoff–James 正交性的检验。第 16 页进一步询问，能否仅凭任意一组由极点组成的基上的局部正交保持性得到等距映射的标量倍。",
+      "statement": "任取 $B_X$ 中 $n$ 个线性无关的极点 $v_1,\\ldots,v_n$，且 $\\|v_i\\|=1$。设有界 $\\mathbb{K}$-线性算子 $T:X\\to X$ 在每个所选极点处保持 Birkhoff–James 正交性，即对每个 $i\\in\\{1,\\ldots,n\\}$ 和每个 $y\\in X$，都有\n\n$$\nv_i\\perp_B y\\quad\\Longrightarrow\\quad Tv_i\\perp_B Ty.\n$$\n\n是否必存在标量 $c\\in\\mathbb{K}$ 与 $\\mathbb{K}$-线性等距映射 $U:X\\to X$，使得 $T=cU$？允许 $c=0$。",
+      "title": "多面体 Banach 空间中 Birkhoff–James 正交性的线性无关极点检验"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042223-8231-polyhedral-extreme-point-tests",
+  "review_scope": {
+    "boundary_cases": "Zero scalar and zero operator are included. Dimension zero has an empty tuple and the identity gives the zero scalar representation. In positive-dimensional complex spaces real convex extremality and circle symmetry preclude a finite extreme set, consistent with the standard polyhedral requirement.",
+    "correspondence": {
+      "conclusion": "For that operator there must be one scalar in the given field and one linear self-isometry whose scalar multiple equals the entire operator. The scalar may be zero.",
+      "correspondence": "The entire README source statement and assumptions match the decoded English publication and the Chinese publication gives the same objects and relations. Each clause is anchored to exact text of the frozen README and Target.lean. The Target body agrees with the fixed upstream fieldClaim and the two outer conjunctions agree.",
+      "definitions": "Paper p. 2 gives the fields ℝ or ℂ, extreme points, bounded endomorphisms and the norm definition of Birkhoff–James orthogonality. Real convexity and finite extreme-point set express the standard finite-dimensional meaning of polyhedrality.",
+      "hypotheses": "The frozen claim has complete finite-dimensional normed spaces, a finite extreme set of their closed unit ball, n field-linearly independent unit extreme points and a bounded field-linear endomorphism preserving BJ at every chosen point for every direction.",
+      "reviewer": "site-review-69l0cWZbLRrUD2CfpuF7Dwin5v8id3X31Al5MH2GT6c",
+      "scope": "This is the specific n-independent-extreme-point question on p. 16, extending the earlier all-extreme-point theorem. Its denial is witnessed in the real branch by the fixed TrureTuring result. The broader proper-subset question on the previous paragraph and the cited Kalai conjecture on p. 9 have distinct coordinates.",
+      "source_statement": "The final unnumbered Open Question of §2, p. 16 of arXiv:2511.20345v1 asks whether preservation at any n linearly independent extreme points of an n-dimensional polyhedral Banach space forces the operator to be a scalar multiple of an isometry."
+    },
+    "dependencies": "The source definitions are on p. 2 and the posed question is on p. 16. The all-extreme-point background is Theorem 2.27 on p. 14 and Remark 2.28(ii) on p. 15. The frozen Target imports Mathlib. The cited Solution imports the fixed TrureTuring module and the frozen Target.",
+    "domains": "Both ℝ and ℂ are included, with finite-dimensional complete normed spaces over the specified field. Convex extremality uses real scalars and independence uses the respective base field.",
+    "nonvacuity": "There are positive-dimensional real spaces satisfying the polyhedral and independent-tuple hypotheses. The fixed upstream result applies the universal claim to its real plane, explicitly verifies its selected points and supplies all local preservation obligations.",
+    "preparer": "site-publication-f12191a4cd6812172e55a0ae50db904524097ea4",
+    "reviewer": "site-review-69l0cWZbLRrUD2CfpuF7Dwin5v8id3X31Al5MH2GT6c",
+    "source_sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7",
+    "target_digest": "a0d616ccb6ec2f1439afe5bc8f722c030ab124e68e925a71e55484760756f252"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jayanta Manna",
+      "Kalidas Mandal",
+      "Kallol Paul",
+      "Debmalya Sain"
+    ],
+    "locator": "§2, p. 16, the final unnumbered “Open Question” after Remark 2.31.",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal, Paul and Sain prove the test using all extreme points in Theorem 2.27 and ask whether any linearly independent tuple of n extreme points suffices on p. 16. At the cited TrureTuring revision, PolyhedralBJRefutation.result refutes that assertion with a two-dimensional real polyhedral Banach space.",
+    "revision": "f12191a4cd6812172e55a0ae50db904524097ea4",
+    "sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7"
+  },
+  "source_digest": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7",
+  "sources": {
+    "README.md": {
+      "sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Module\n\n/-- One scalar field, with extreme points taken using real convexity. -/\ndef polyhedralExtremePointFieldClaim (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n    [CompleteSpace E] [FiniteDimensional 𝕜 E],\n    letI : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E\n    ∀ (n : ℕ), Module.finrank 𝕜 E = n →\n      ((Metric.closedBall (0 : E) 1).extremePoints ℝ).Finite →\n      ∀ (v : Fin n → E), LinearIndependent 𝕜 v →\n        (∀ i, v i ∈ (Metric.closedBall (0 : E) 1).extremePoints ℝ ∧ ‖v i‖ = 1) →\n        ∀ T : E →L[𝕜] E,\n          (∀ i y, (∀ t : 𝕜, ‖v i‖ ≤ ‖v i + t • y‖) →\n            ∀ t : 𝕜, ‖T (v i)‖ ≤ ‖T (v i) + t • T y‖) →\n          ∃ (c : 𝕜) (U : E →ₗᵢ[𝕜] E), T = c • U.toContinuousLinearMap\n\n/-- The proposed implication over both real and complex Banach spaces. -/\ndef wishpool_target_prop : Prop := polyhedralExtremePointFieldClaim ℝ ∧ polyhedralExtremePointFieldClaim ℂ\n",
+    "state": "preparing",
+    "target_digest": "a0d616ccb6ec2f1439afe5bc8f722c030ab124e68e925a71e55484760756f252"
+  },
+  "target_id": "proposition"
+}
