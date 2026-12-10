@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042223-8231-polyhedral-extreme-point-tests",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Choose any $n$ linearly independent extreme points $v_1,\\ldots,v_n$ of $B_X$ with $\\|v_i\\|=1$. Suppose a bounded $\\mathbb{K}$-linear operator $T:X\\to X$ preserves Birkhoff–James orthogonality at each chosen point, meaning that for every $i\\in\\{1,\\ldots,n\\}$ and every $y\\in X$,\n\n$$\nv_i\\perp_B y\\quad\\Longrightarrow\\quad Tv_i\\perp_B Ty.\n$$\n\nMust there exist a scalar $c\\in\\mathbb{K}$ and a $\\mathbb{K}$-linear isometry $U:X\\to X$ such that $T=cU$? The scalar $c$ may be zero.",
+          "title": "Independent extreme-point tests for Birkhoff–James orthogonality in polyhedral Banach spaces",
+          "value": "The question asks whether a basis chosen from the extreme points of the unit ball suffices for the local orthogonality test in a polyhedral norm."
+        },
+        "zh": {
+          "statement": "任取 $B_X$ 中 $n$ 个线性无关的极点 $v_1,\\ldots,v_n$，且 $\\|v_i\\|=1$。设有界 $\\mathbb{K}$-线性算子 $T:X\\to X$ 在每个所选极点处保持 Birkhoff–James 正交性，即对每个 $i\\in\\{1,\\ldots,n\\}$ 和每个 $y\\in X$，都有\n\n$$\nv_i\\perp_B y\\quad\\Longrightarrow\\quad Tv_i\\perp_B Ty.\n$$\n\n是否必存在标量 $c\\in\\mathbb{K}$ 与 $\\mathbb{K}$-线性等距映射 $U:X\\to X$，使得 $T=cU$？允许 $c=0$。",
+          "title": "多面体 Banach 空间中 Birkhoff–James 正交性的线性无关极点检验",
+          "value": "本题考察从单位球极点中选出的一组基，能否在多面体范数下充当局部正交保持性的检验点集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jayanta Manna",
+          "Kalidas Mandal",
+          "Kallol Paul",
+          "Debmalya Sain"
+        ],
+        "locator": "§2, p. 16, the final unnumbered “Open Question” after Remark 2.31.",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal, Paul and Sain prove the test using all extreme points in Theorem 2.27 and ask whether any linearly independent tuple of n extreme points suffices on p. 16. At the cited TrureTuring revision, PolyhedralBJRefutation.result refutes that assertion with a two-dimensional real polyhedral Banach space.",
+        "revision": "f12191a4cd6812172e55a0ae50db904524097ea4",
+        "sha256": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7"
+      },
+      "state": "preparing",
+      "target_digest": "a0d616ccb6ec2f1439afe5bc8f722c030ab124e68e925a71e55484760756f252"
+    }
+  }
 }
