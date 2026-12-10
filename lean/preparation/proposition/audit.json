@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive-dimensional complex spaces have infinitely many real extreme points by circle symmetry and existence of extreme points in finite dimension, so the usual real-polyhedral hypothesis has no such complex instances. The zero-dimensional case is harmless.",
+      "clause": "fields",
+      "conclusion": "Both field assertions must hold for the full source claim to hold, so the real branch alone suffices for a disproof of their conjunction.",
+      "definitions": "RCLike instantiation supplies the field structure and the normed-space scalar action. The only outer instances required are ℝ and ℂ.",
+      "dependencies": "Paper p. 2 explicitly introduces the base field K = R or C. The frozen target instantiates the same fieldClaim body at the two fields.",
+      "hypotheses": "Each field branch carries its own Banach-space, polyhedral-ball, independent-tuple and bounded-operator hypotheses.",
+      "nonvacuity": "The real branch includes actual polyhedral Banach spaces such as the fixed complete real plane used in the upstream result, which meets the hypothesis of finite extreme set.",
+      "quantifiers": "The outer conjunction requires the universally quantified local-test implication over each of the real and complex fields, as specified in the standing convention on paper p. 2.",
+      "scope_and_credit": "The two-field source convention belongs to Manna, Mandal, Paul and Sain. The fixed TrureTuring declaration refutes the conjunction through its real branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the selected family is empty and E is the zero space. The sole linear endomorphism is zero and admits the scalar-zero representation with the identity isometry.",
+      "clause": "dimension_and_space",
+      "conclusion": "The entire subsequent test is performed on this same carrier E, including the domain and codomain of both the bounded operator and isometry.",
+      "definitions": "NormedAddCommGroup and NormedSpace give the normed vector space, CompleteSpace gives the Banach assumption, and finrank gives dimension over the selected field.",
+      "dependencies": "The source uses finite-dimensional Banach spaces on pages 15–16. Completeness and finite dimensionality are native Mathlib typeclass assumptions.",
+      "hypotheses": "FiniteDimensional and the equality of finrank to n encode the n-dimensional assumption of the final question on p. 16.",
+      "nonvacuity": "The fixed real counterexample has dimension two, witnessed by dimension in the upstream theorem application at lines 397–399.",
+      "quantifiers": "For every normed space E and every natural number n equal to its field dimension, the subsequent implication is required.",
+      "scope_and_credit": "The dimension and Banach-space conditions come from the authors’ final Open Question. This Lean encoding keeps the dimension variable rather than specializing it to the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the zero-dimensional space the closed unit ball has only zero as an extreme point, and its empty tuple imposes no unit-point membership requirement.",
+      "clause": "polyhedral_ball",
+      "conclusion": "The claim concerns scalar-isometry consequences for polyhedral norms, exactly the geometric restriction made in the final question.",
+      "definitions": "The standard finite-dimensional polyhedral condition is expressed as finiteness of the actual extreme points of the compact convex closed unit ball. Restriction of scalars implements real convexity.",
+      "dependencies": "Paper p. 2 uses Ext D for extreme points of a convex set, p. 15 notes the finite-dimensional Krein–Milman property, and p. 16 explicitly restricts the question to polyhedral Banach spaces.",
+      "hypotheses": "The finite-extreme-set condition precedes the tuple and operator quantifiers. The selected points must additionally lie in that set.",
+      "nonvacuity": "The proof application at upstream line 397 supplies extreme_finite for its actual two-dimensional real carrier; it does not assume the geometry of arbitrary norms.",
+      "quantifiers": "Every Banach space whose closed unit ball has a finite set of real-convex extreme points participates in the conditional universal statement.",
+      "scope_and_credit": "The definition by finite actual extreme points gives the standard finite-dimensional interpretation of the authors’ polyhedral hypothesis and agrees literally with the fixed upstream fieldClaim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive dimension, extreme points of a closed unit ball have norm one. At dimension zero the indexing type Fin 0 is empty and the additional norm condition is vacuous.",
+      "clause": "tuple",
+      "conclusion": "Each tuple satisfying the hypotheses is claimed sufficient to force the scalar-isometry conclusion under local orthogonality preservation.",
+      "definitions": "LinearIndependent 𝕜 v uses the selected field. The membership predicate uses the extreme points of the closed unit ball and the norm condition expresses unit-vector normalization.",
+      "dependencies": "The final Open Question on p. 16 supplies the independent n-point hypothesis. The standing field convention on p. 2 determines linear independence over K.",
+      "hypotheses": "All n entries must belong to the extreme set and have norm one. Independence ensures distinct entries and, in dimension n, makes them a basis.",
+      "nonvacuity": "The upstream result provides the mapped two-element basis and explicitly proves extreme membership and unit norm at lines 397–413.",
+      "quantifiers": "Every tuple v indexed by Fin n is tested under linear independence and the unit-extreme-point membership hypotheses, corresponding to the phrase any n linearly independent extreme points.",
+      "scope_and_credit": "The selected independent tuple is the specific test-set restriction proposed by the four paper authors. The all-extreme-point result in Theorem 2.27 is a separate premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar t = 0 gives equality and is included. Direction y = 0 is included, and the relation also permits a zero image vector.",
+      "clause": "bj_definition",
+      "conclusion": "The inequality serves as the antecedent of local preservation and the corresponding image-vector inequality is the consequent.",
+      "definitions": "Birkhoff–James orthogonality is exactly the norm inequality of paper p. 2, with t • y representing scalar multiplication of the direction vector.",
+      "dependencies": "Paper p. 2 gives the formula ∥u + λv∥ ≥ ∥u∥ for all scalars λ. Reversing the sides of the comparison symbol yields the displayed Lean inequality.",
+      "hypotheses": "The norm comparison has v i as its first argument and y as its second argument, preserving the order of the generally asymmetric relation.",
+      "nonvacuity": "The relation is satisfied for direction zero and in the fixed real counterexample the upstream preservation lemmas establish the universal condition for all directions.",
+      "quantifiers": "The relation requires the inequality for every scalar t from the field. The outer preservation condition later quantifies every index and direction.",
+      "scope_and_credit": "The source borrows the established Birkhoff–James relation from references [1] and [6] and explicitly defines it in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero operator meets the local implication and is permitted by the conclusion. The scalar and direction quantifiers include zero and all signs or phases in the chosen field.",
+      "clause": "local_preservation",
+      "conclusion": "This premise feeds the global scalar-isometry conclusion about the same T after each selected point has passed the full local implication.",
+      "definitions": "A ContinuousLinearMap on a normed space represents the bounded linear operator. The premise is the forward Birkhoff–James preservation implication on the entire direction space.",
+      "dependencies": "Paper p. 2 specifies the local preservation definition for all y in X. The final question on p. 16 specifies bounded linear operators, and uses the selected independent points.",
+      "hypotheses": "Preservation is required at the chosen n points with every direction y whenever the input BJ relation holds. No injectivity or operator-norm-one assumption is imposed.",
+      "nonvacuity": "At lines 414–423 the fixed declaration applies the universal claim to operator and discharges the two selected-point tests using preserves_first and preserves_second.",
+      "quantifiers": "For every bounded linear self-map T, each selected index i and every direction y are tested. Each of the two BJ relations quantifies all scalars independently.",
+      "scope_and_credit": "The authors propose replacing the all-extreme test with the independent n-point test. The fixed upstream result checks the full forward implication for selected points of a real plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient is allowed to be zero, consistently with the source discussion of T = 0 on p. 13. In finite dimension a linear self-isometry is also surjective.",
+      "clause": "scalar_isometry",
+      "conclusion": "T = c • U.toContinuousLinearMap is equality of maps on E, with one common scalar in the base field, matching the source scalar-multiple statement.",
+      "definitions": "The type E →ₗᵢ[𝕜] E consists of norm-preserving linear maps. Its continuous linear map coercion permits equality with the bounded operator after scalar multiplication.",
+      "dependencies": "The final question on p. 16 asks for a scalar multiple of an isometry. The source’s Theorem 2.24 proof explicitly treats the zero operator as trivial on p. 13.",
+      "hypotheses": "The conclusion follows conditionally from exactly the geometric, tuple and preservation hypotheses of the final Open Question.",
+      "nonvacuity": "The upstream result applies not_scalar_isometry after constructing the example and supplying the preservation premise, directly negating this existential conclusion on its real plane.",
+      "quantifiers": "After choosing E, n, v and T and assuming local preservation, the claim requires existence of a single scalar c and a single linear isometry U for the whole operator.",
+      "scope_and_credit": "The original implication is the authors’ open question as posed in arXiv:2511.20345v1. TrureTuring result at the fixed revision supplies its negation through the real branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00851d840af913adf01267a3bb12f8d16fada20e220ced1a24f308e9ef1d81bb",
+  "repository": "lean4human/L4H-20261210-042223-8231-polyhedral-extreme-point-tests",
+  "reviewer_operation": "site-review-69l0cWZbLRrUD2CfpuF7Dwin5v8id3X31Al5MH2GT6c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete final question on paper p. 16 with the standing field and definitions on p. 2, the all-extreme-point antecedent on pp. 14–15, the decoded English and Chinese publications, the frozen README and the exact Target.lean. The seven clauses cover both fields, the finite-dimensional Banach setting, the finite real extreme set, all chosen independent unit extreme points, the BJ definition, local preservation for every direction and both universal scalar tests, and the common scalar and linear-isometry conclusion. The zero scalar is allowed. The proposition is the forward implication posed as the authors’ Open Question and is eligible for the cited real counterexample. The preceding broader proper-subset question and the Kalai conjecture belong to their own source coordinates.",
+  "source_digest": "ea5962ecad98216cfd35d2785213bdc5052c181954e5a73b8515f68bfcd771f7",
+  "target_id": "proposition"
+}
